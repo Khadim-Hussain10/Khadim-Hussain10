@@ -1,7 +1,7 @@
 <div align="center">
 
 <h1>Hi, I'm Khadim Hussain 👋</h1>
-<h3>Mathematics · Data Science · Numerical Methods · Education</h3>
+<h3>Mathematics · Data Science · CFD · Numerical Methods · Education</h3>
 
 <p>
   <strong>Data Science and Machine Learning Student — Quaid-e-Azam University Islamabad (QAU)</strong><br>
