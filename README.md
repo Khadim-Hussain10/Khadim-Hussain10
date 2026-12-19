@@ -1,19 +1,19 @@
 <div align="center">
 
-<h1>Hi, I'm Khadim Hussain 👋</h1>
-<h3>Mathematics · Data Science · CFD · Numerical Methods · Education</h3>
+<h1>Khadim Hussain</h1>
+
+<h3>Applied and Computational Mathematics · Numerical Analysis · FEM and CFD · Scientific Computing · Machine Learning</h3>
 
 <p>
-  <strong>Data Science and Machine Learning Student — Quaid-e-Azam University Islamabad (QAU)</strong><br>
-  BS Mathematics — International Islamic University Islamabad (IIUI)
+  MS Data Science (in progress), Quaid-i-Azam University, Islamabad<br>
+  BS Mathematics, International Islamic University Islamabad (IIUI)
 </p>
 
-<p>I like turning equations and data into plots I can actually see and understand.</p>
-
 <p>
+  <a href="https://www.linkedin.com/in/khadimhussain10/"><img src="https://img.shields.io/badge/LinkedIn-khadimhussain10-0A66C2?style=for-the-badge" alt="LinkedIn: khadimhussain10"></a>
   <a href="https://github.com/Khadim-Hussain10"><img src="https://img.shields.io/badge/GitHub-Khadim--Hussain10-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub: Khadim-Hussain10"></a>
-  <a href="https://www.kaggle.com/khadimhussain10"><img src="https://img.shields.io/badge/Kaggle-View_Profile-035A78?style=for-the-badge&logo=kaggle&logoColor=white" alt="View my Kaggle profile"></a>
-  <a href="mailto:khadimnetworks@gmail.com"><img src="https://img.shields.io/badge/Email-Get_in_Touch-2563EB?style=for-the-badge" alt="Email Khadim Hussain"></a>
+  <a href="https://www.kaggle.com/khadimhussain10"><img src="https://img.shields.io/badge/Kaggle-khadimhussain10-035A78?style=for-the-badge&logo=kaggle&logoColor=white" alt="Kaggle: khadimhussain10"></a>
+  <a href="mailto:khadimnetworks@gmail.com"><img src="https://img.shields.io/badge/Email-khadimnetworks%40gmail.com-2563EB?style=for-the-badge" alt="Email: khadimnetworks@gmail.com"></a>
 </p>
 
 </div>
@@ -22,104 +22,140 @@
 
 ## About me
 
-I studied mathematics and I have taught mathematics and computer science. Now I am learning data science and machine learning with Python.
+I have a BS in Mathematics and I am now doing an MS in Data Science at Quaid-i-Azam University. My main interest is the computational side of applied mathematics: taking a PDE, discretizing it, solving the resulting linear system, and checking carefully how accurate and how expensive the solution is.
 
-I work with **numerical methods** and I am building skills in **data analysis, visualization, and machine learning**. My maths background (statistics and linear algebra) helps me understand how the methods and models really work.
+Most of my independent work so far has been on mixed finite element methods, Krylov solvers and preconditioning for saddle-point systems, and finite difference CFD. I also use machine learning, and I am particularly interested in where it can sit alongside a numerical solver, for example as a surrogate model trained on simulation data.
 
-What I enjoy most is the place where maths meets computing. I like to take an equation, solve it numerically with finite differences, check the answer against known results, and then ask what a machine learning model can learn from it. My [lid-driven cavity project](https://github.com/Khadim-Hussain10/lid-driven-cavity-cfd) is an example of this.
-
-Teaching has taught me to explain things clearly. In my projects I try to do the same: state the question, show the steps, and say honestly where the results are weak.
+I have taught mathematics and computer science. That experience shapes how I document my work: I state the question, show the steps, and report the limitations of the results along with the results themselves.
 
 ## Research interests
 
-**Applied and Computational Mathematics**
+| Applied and computational mathematics | Data-driven methods |
+| :--- | :--- |
+| Numerical analysis and numerical linear algebra | Scientific machine learning |
+| Numerical methods for PDEs | Data science and machine learning |
+| Finite element methods (FEM) | Mathematical modeling |
+| Computational fluid dynamics (CFD) | |
+| Krylov subspace methods and preconditioning | |
+| Scientific computing | |
 
-- Fluid Mechanics
-- Numerical Optimization
-- Numerical Simulation
-- Partial Differential Equations
+## Selected computational projects
 
-**Data Science**
+### 🧮 [Iterative Solvers and Preconditioners for a Mixed Darcy Saddle-Point System](https://github.com/Khadim-Hussain10/Numerical-Study-of-Iterative-Solvers-and-Preconditioners-for-a-Mixed-Darcy-Saddle-Point-System)
 
-- Data Analytics
-- Data Visualization
-- Machine Learning
+A five-notebook numerical study of 2D Darcy flow discretized with RT0–P0 mixed finite elements in scikit-fem. I compare a direct sparse LU solver, MINRES and GMRES, block preconditioners built on the Schur complement, and an artificial compressibility iteration, all against a common relative residual target of 10⁻⁸.
 
-## Featured projects
+On the largest system I tested (16 × 16 mesh, 1,312 unknowns), the exact Schur complement preconditioners reduced MINRES and GMRES to 2 iterations, and the approximate one to 34 and 32. Building the exact preconditioners took longer than the whole direct solve, so sparse LU still had the lowest total time at these problem sizes.
 
-### 🌊 [Lid-Driven Cavity Flow Solver (with a Machine Learning Model)](https://github.com/Khadim-Hussain10/lid-driven-cavity-cfd)
+`Python` `scikit-fem` `SciPy` `MINRES` `GMRES` `Schur complement`
 
-I wrote a Python solver for 2D cavity flow using finite differences and checked it against the benchmark data of Ghia et al. (1982) at Re = 100, 400 and 1000. Then I ran it for 37 Reynolds numbers and trained a small model that predicts flow features from Re almost instantly.
+### 🌊 [Lid-Driven Cavity Flow Solver with a Machine Learning Surrogate](https://github.com/Khadim-Hussain10/lid-driven-cavity-cfd)
+
+A Python solver for 2D lid-driven cavity flow using the streamfunction–vorticity formulation with finite differences, with the Poisson step solved by sparse LU. I compared centreline velocities with Ghia, Ghia and Shin (1982) at Re = 100, 400 and 1000 (maximum error 0.0137 or less).
+
+I then ran 37 simulations on an 81 × 81 grid for Re = 100 to 1000 and fitted polynomial and Random Forest surrogates that predict six flow features from the Reynolds number.
+
+`Python` `Finite differences` `SciPy` `scikit-learn`
+
+### 📊 [Public Health Data Analysis: Diabetes Prediction](https://github.com/Khadim-Hussain10/public-health-data-analysis)
+
+Exploratory analysis of the Pima Indians Diabetes dataset (768 patients), with hidden missing values handled inside a pipeline. I compared Logistic Regression and Random Forest using 5-fold cross-validation and a held-out test set. The two models reached similar test ROC AUC (0.813 and 0.817), but Logistic Regression identified more of the diabetic patients (recall 0.70 against 0.56).
+
+`pandas` `scikit-learn` `Cross-validation` `ROC AUC`
 
 ### 🌡️ [Beverage Cooling Curve Recorder (Arduino and Python)](https://github.com/Khadim-Hussain10/Beverage-Cooling-Curve-Recorder-Arduino-and-Python)
 
-**Semester project · Quaid-i-Azam University · October–December 2025**
+Semester project at Quaid-i-Azam University (Fall 2025), done with Aisha Khalid. An Arduino with a DS18B20 sensor logged five cooling trials of a hot drink. In Python I plotted the cooling curves and fitted a cubic polynomial regression to estimate the time needed to cool to 40 °C.
 
-An Arduino with a temperature sensor records how a hot drink cools. In Python I:
-
-- cleaned the readings and explored the data with **pandas and NumPy**,
-- plotted the cooling curves of 5 trials with **Matplotlib and Seaborn**,
-- used polynomial regression (**scikit-learn**) to predict how long the drink takes to reach 40 °C,
-- explained the results in a short project presentation.
-
-### 📊 [Public Health Data Analysis](https://github.com/Khadim-Hussain10/public-health-data-analysis)
-
-Diabetes prediction with the Pima Indians dataset: cleaning the data, exploring it, and comparing Logistic Regression with Random Forest.
+`Arduino` `Python` `Polynomial regression`
 
 ### 🚢 [Titanic Survival Analysis](https://github.com/Khadim-Hussain10/titanic-survival-analysis)
 
-Exploratory analysis and a Random Forest model on the Kaggle Titanic data.
+Exploratory analysis, feature cleaning and a Random Forest classifier evaluated with 5-fold cross-validation on the Kaggle Titanic data.
 
 ## Technical toolkit
 
+**Programming and scientific computing**
+
 <p>
   <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/pandas-150458?style=flat-square&logo=pandas&logoColor=white" alt="pandas">
   <img src="https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white" alt="NumPy">
-  <img src="https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=black" alt="scikit-learn">
-  <img src="https://img.shields.io/badge/LR-FF0000?style=flat-square&logo=python&logoColor=white" alt="Logistic Regression">
-  <img src="https://img.shields.io/badge/RF-228B22?style=flat-square&logo=python&logoColor=white" alt="Random Forest">
-  <img src="https://img.shields.io/badge/Finite_Differences-7B2CBF?style=flat-square" alt="Finite Differences">
   <img src="https://img.shields.io/badge/SciPy-0C55A5?style=flat-square&logo=scipy&logoColor=white" alt="SciPy">
-  <img src="https://img.shields.io/badge/MATLAB-0076A8?style=flat-square&logo=mathworks&logoColor=white" alt="MATLAB">
-  <img src="https://img.shields.io/badge/Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=black" alt="Jupyter">
-  <img src="https://img.shields.io/badge/Google_Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white" alt="Google Colab">
-  <img src="https://img.shields.io/badge/VS_Code-007ACC?style=flat-square&logo=vscode&logoColor=white" alt="VS Code">
-  <img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL">
+  <img src="https://img.shields.io/badge/scikit--fem-287D46?style=flat-square" alt="scikit-fem">
+  <img src="https://img.shields.io/badge/pandas-150458?style=flat-square&logo=pandas&logoColor=white" alt="pandas">
 </p>
 
-| Area | Tools and foundation |
+**Numerical and computational methods**
+
+<p>
+  <img src="https://img.shields.io/badge/Finite_Element_Methods-1F4E79?style=flat-square" alt="Finite Element Methods">
+  <img src="https://img.shields.io/badge/Finite_Differences-1F4E79?style=flat-square" alt="Finite Differences">
+  <img src="https://img.shields.io/badge/CFD-1F4E79?style=flat-square" alt="Computational Fluid Dynamics">
+  <img src="https://img.shields.io/badge/MINRES-1F4E79?style=flat-square" alt="MINRES">
+  <img src="https://img.shields.io/badge/GMRES-1F4E79?style=flat-square" alt="GMRES">
+  <img src="https://img.shields.io/badge/Schur_Complement_Methods-1F4E79?style=flat-square" alt="Schur Complement Methods">
+</p>
+
+**Machine learning and statistical modeling**
+
+<p>
+  <img src="https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=black" alt="scikit-learn">
+  <img src="https://img.shields.io/badge/Logistic_Regression-6A4C93?style=flat-square" alt="Logistic Regression">
+  <img src="https://img.shields.io/badge/Random_Forest-6A4C93?style=flat-square" alt="Random Forest">
+  <img src="https://img.shields.io/badge/Polynomial_Regression-6A4C93?style=flat-square" alt="Polynomial Regression">
+</p>
+
+**Scientific visualization**
+
+<p>
+  <img src="https://img.shields.io/badge/Matplotlib-11557C?style=flat-square" alt="Matplotlib">
+  <img src="https://img.shields.io/badge/Seaborn-4C72B0?style=flat-square" alt="Seaborn">
+</p>
+
+**Development environments**
+
+<p>
+  <img src="https://img.shields.io/badge/Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=black" alt="Jupyter Notebook">
+  <img src="https://img.shields.io/badge/Google_Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white" alt="Google Colab">
+  <img src="https://img.shields.io/badge/VS_Code-007ACC?style=flat-square&logo=vscode&logoColor=white" alt="Visual Studio Code">
+</p>
+
+| Area | What I use it for |
 | :--- | :--- |
-| Data analysis | Python, pandas, NumPy |
-| Visualization | Matplotlib, Seaborn |
-| Machine learning practice | scikit-learn, Logistic Regression, Random Forest |
-| Numerical methods and simulation | Finite differences, SciPy, MATLAB |
+| Scientific computing | Python, NumPy, SciPy (sparse matrices, sparse LU, MINRES, GMRES), scikit-fem |
+| Numerical methods | Mixed finite elements (RT0–P0), finite differences, Schur complement preconditioning, artificial compressibility |
+| Machine learning | scikit-learn: Logistic Regression, Random Forest, polynomial regression, cross-validation |
+| Data analysis and visualization | pandas, Matplotlib, Seaborn |
 | Working environment | Jupyter Notebook, Google Colab, Visual Studio Code |
-| Also used | MySQL, C++ |
-| Mathematical foundation | Fluid Mechanics I & II, Analytical Mechanics, Numerical Methods, Programming Languages, Operations Research, Ordinary and Partial Differential Equations, Mathematical Statistics, Linear Algebra, Group Theory, Ring and Field |
+| Also used | MATLAB, C++, MySQL |
 
-## What I am working on
+## Mathematical foundation
 
-- Practising the full data analysis process: cleaning the data, exploring it, making plots, and writing down what I find.
-- Building machine learning models and comparing them fairly, with train/test splits, cross-validation, and metrics like RMSE, R² and ROC AUC.
-- Writing clear notebooks that someone else can run and understand.
-- Learning more about computational fluid dynamics and numerical methods.
-- Exploring deep learning later.
+Courses from my BS in Mathematics (IIUI): Fluid Mechanics I and II, Analytical Mechanics, Numerical Methods, Ordinary and Partial Differential Equations, Linear Algebra, Mathematical Statistics, Operations Research, Programming Languages, Group Theory, and Rings and Fields.
+
+## Questions I want to study next
+
+- Extending the Darcy study: an integrated $L^2$ pressure error in place of element-centre sampling, larger systems, variable permeability, and block preconditioners that scale better than an exact Schur complement.
+- Grid refinement and steady-state convergence checks for the cavity solver.
+- Comparing classical interpolation with machine learning surrogates on simulation data.
+
+## Academic and professional development
 
 **Currently pursuing:** Google Data Analytics Professional Certificate.
 
 <details>
 <summary><strong>Completed courses</strong></summary>
 
-- **Crash Course on Python** — Google.
-- **Foundations: Data, Data, Everywhere** — Google.
-- **Introduction to Data Science** — Cisco Networking Academy.
+- Crash Course on Python (Google)
+- Foundations: Data, Data, Everywhere (Google)
+- Introduction to Data Science (Cisco Networking Academy)
 
 </details>
 
-## Connect with me
+## Contact
 
-I like learning with other people. If you have feedback on my work, or a dataset or a problem I could try, I would be happy to hear from you.
+I am happy to discuss numerical methods, scientific computing or any of the projects above, and I welcome feedback on my work.
 
-**Kaggle:** [khadimhussain10](https://www.kaggle.com/khadimhussain10)  
-**Email:** [khadimnetworks@gmail.com](mailto:khadimnetworks@gmail.com)
+**Email:** [khadimnetworks@gmail.com](mailto:khadimnetworks@gmail.com)  
+**LinkedIn:** [khadimhussain10](https://www.linkedin.com/in/khadimhussain10/)  
+**Kaggle:** [khadimhussain10](https://www.kaggle.com/khadimhussain10)
